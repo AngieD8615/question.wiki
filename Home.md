@@ -1,17 +1,31 @@
 Welcome to the question wiki!
 
+### Authenticated User Submitted Question
+
 ```
 Given I am an authenticated user
-When I add a question template with multiple topics
-Then the template is added
+When I add a question template with Unit, a List of Topics, baseQuestion, and solutionUnits
+Then the template is added to the data base with unit, baseQuestion, solutionUnits, a UUID, and a isApproved set to false 
 And the template is associated with topics
 ```
 
 ```
 Given I am an admin user
-When I update a template by adding a range of variables
-Then the questions with variables are generated and stored
+When I update a user submitted template by adding a range of variables
+Then the final questions with variables are generated, isApproved is set to true, and the final questions are stored 
 ```
+
+### Authenticated Admin Submitted Question
+
+```
+Given I am an authenticated admin
+When I add a question template with Unit, a List of Topics, baseQuestion, solutionUnits, and a range of values for each variable
+Then the template is added to the data base with unit, baseQuestion, solutionUnits, a UUID, and a isApproved set to true 
+And the template is associated with topics
+And the final questions with variables are generated, isApproved is set to true, and the final questions are stored 
+```
+
+### Authenticated User Search & Respond Question by Topic
 
 ```
 Given I am an authenticated user
@@ -24,8 +38,10 @@ Given I am an authenticated user
 And I search for a specific topic
 When I choose a question and respond
 Then my response with final answer and explanation is stored
-And other response are displayed
+And other user responses are displayed
 ```
+
+### Admin Responsibilities
 
 ```
 Given I am an admin user
